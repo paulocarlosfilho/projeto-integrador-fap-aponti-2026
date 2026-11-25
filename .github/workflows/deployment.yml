@@ -1,0 +1,32 @@
+name: Terabits CI/CD Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_id:
+        description: 'ID do Deploy'
+        required: true
+        type: string
+      app_slug:
+        description: 'Slug da Aplicação'
+        required: true
+        type: string
+      git_ref:
+        description: 'Branch ou Commit'
+        required: true
+        default: 'main'
+        type: string
+
+jobs:
+  validate-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.git_ref }}
+
+      - name: Validar parâmetros do Deploy
+        run: |
+          echo "Deploy ID: ${{ github.event.inputs.deploy_id }}"
+          echo "App Slug: ${{ github.event.inputs.app_slug }}"

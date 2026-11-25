@@ -1,0 +1,1 @@
+# Chaves SSH locais (id_ed25519 e .pub, ignoradas no Git)

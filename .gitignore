@@ -1,0 +1,33 @@
+# Segredos e variáveis de ambiente (CRÍTICO)
+.env
+.env.*
+!.env.example
+
+# Chaves SSH privadas e públicas locais
+infra/keys/*
+!infra/keys/README.md
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+npm-debug.log*
+
+# Java / Spring Boot (Maven & Gradle)
+target/
+.gradle/
+*.jar
+*.war
+
+# IDEs e Sistema Operacional
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

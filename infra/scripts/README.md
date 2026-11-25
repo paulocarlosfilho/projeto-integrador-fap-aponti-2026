@@ -1,0 +1,1 @@
+# Rotina de limpeza automática de imagens e contêineres órfãos na VPS
