@@ -6,6 +6,7 @@
 # Chaves SSH privadas e públicas locais
 infra/keys/*
 !infra/keys/README.md
+!infra/keys/.gitkeep
 *.pem
 *.key
 id_ed25519*
