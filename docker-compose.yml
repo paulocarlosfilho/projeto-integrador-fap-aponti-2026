@@ -1,0 +1,25 @@
+services:
+  vps-simulada:
+    build:
+      context: ./infra/vps-simulada
+      dockerfile: Dockerfile
+
+    container_name: terabits-vps
+
+    restart: unless-stopped
+
+    ports:
+      - "2222:22"
+
+    volumes:
+      # Permite utilizar o Docker Engine do computador
+      - /var/run/docker.sock:/var/run/docker.sock
+
+      # Disponibiliza a chave pública para autenticação SSH
+      - ./infra/keys/id_ed25519.pub:/tmp/id_ed25519.pub:ro
+
+      # Mantém os arquivos das aplicações
+      - vps-apps:/opt/terabits/apps
+
+volumes:
+  vps-apps:
