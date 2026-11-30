@@ -36,10 +36,42 @@ A solução elimina intervenções manuais e o acesso SSH direto de desenvolvedo
 - **Visualização de Logs sem SSH:** Consulta segura da saída dos contêineres (`stdout`/`stderr`) diretamente pela interface web.
 - **Alocação Dinâmica de Portas:** Mapeamento automático e isolado de portas externas por aplicação hospedada.
 
-# Comandos rápidos para gerar a chave SSH e testar (usar o terminal bash ou o wsl)
 
-### 1. Gera o par de chaves Ed25519 sem senha (passphrase vazia para automação da API)
+## Configuração da chave SSH
+
+A VPS simulada utiliza autenticação SSH por chave pública, sem necessidade de senha.
+
+### 1. Gerar o par de chaves
+
+Execute na raiz do projeto, caso as chaves ainda não existam:
+
+```bash
 ssh-keygen -t ed25519 -f infra/keys/id_ed25519 -N "" -C "terabits-platform-api"
+```
 
-### 2. Restringe a permissão da chave privada localmente
+O comando gera dois arquivos:
+
+- `id_ed25519`: chave privada, utilizada para acessar a VPS.
+- `id_ed25519.pub`: chave pública, disponibilizada à VPS para autenticação.
+
+### 2. Permissões da chave privada
+
+No Linux, WSL ou Git Bash, execute:
+
+```bash
 chmod 600 infra/keys/id_ed25519
+```
+
+No Windows PowerShell, essa etapa não utiliza o comando `chmod`. A chave deve permanecer acessível somente ao usuário autorizado.
+
+### 3. Acessar a VPS simulada
+
+Com a VPS em execução, utilize:
+
+```bash
+ssh -i infra/keys/id_ed25519 -p 2222 deploy-terabits@localhost
+```
+
+Na primeira conexão, confirme a autenticidade do host digitando `yes`.
+
+**Importante:** nunca envie ou versione a chave privada `id_ed25519`. Os arquivos de chave devem permanecer ignorados pelo Git.
