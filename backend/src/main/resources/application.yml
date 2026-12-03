@@ -35,5 +35,5 @@ terabits:
     host: ${VPS_HOST:localhost}
     port: ${VPS_SSH_PORT:2222}
     username: ${VPS_USER:deploy-terabits}
-    private-key-path: ${VPS_KEY_PATH:./infra/vps-simulada/keys/id_ed25519}
+    private-key-path: ${VPS_KEY_PATH:./infra/keys/id_ed25519}
     apps-base-dir: /opt/terabits/apps
