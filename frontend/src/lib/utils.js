@@ -1,0 +1,3 @@
+// Transforma "API Clientes" em "api-clientes" (só letras minúsculas, números e hífen).
+export const slugify = (s) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");

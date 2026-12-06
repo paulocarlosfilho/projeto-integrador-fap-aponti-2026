@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# Terabits Deploy - Front (Next.js + React + Tailwind CSS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Telas prontas: Login, Listagem de Projetos, Novo Projeto e Detalhes (Visão Geral).
+Os dados são de exemplo (`src/lib/data.js`) e ainda não falam com a API Java.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Como rodar
+Precisa do Node.js 18.18 ou mais novo (`node -v`).
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+cd frontend
+npm install
+npm run dev
 ```
+Abra http://localhost:3000
+
+Para testar o build de produção: `npm run build` e depois `npm start`.
+
+## Estrutura
+```
+frontend/
+├── package.json  next.config.mjs  tailwind.config.js  postcss.config.js  jsconfig.json
+└── src/
+    ├── app/                      páginas (cada pasta é uma rota)
+    │   ├── layout.js             estrutura geral e fonte
+    │   ├── globals.css           estilos do Tailwind e componentes de classe
+    │   ├── page.js               "/" leva para o login
+    │   ├── login/page.js         Tela 1
+    │   └── projetos/
+    │       ├── layout.js         menu lateral (só com login)
+    │       ├── page.js           Tela 2: listagem
+    │       ├── novo/page.js      Tela 3: novo projeto
+    │       └── [slug]/page.js    Tela 4: detalhes
+    ├── components/               peças reutilizáveis
+    ├── context/AppContext.js     usuário, projetos e simulação de deploy
+    └── lib/                      dados de exemplo e funções de apoio
+```
+
+## Próximos passos
+- Trocar os dados de `src/lib/data.js` e do `AppContext.js` por chamadas à API Java.
+- Criar as abas Variáveis, Histórico, Logs e Configurações dentro de `src/app/projetos/[slug]/`.
