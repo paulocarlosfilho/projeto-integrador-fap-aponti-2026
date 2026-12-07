@@ -15,13 +15,28 @@ DOCKER_GID=$(stat -c '%g' /var/run/docker.sock)
 echo "[Terabits VPS] Docker Socket encontrado. GID: ${DOCKER_GID}"
 
 
+# Configura o grupo de acesso ao Docker Socket
 if ! getent group "$DOCKER_GID" >/dev/null 2>&1; then
   groupadd -g "$DOCKER_GID" docker-host
 fi
 
 DOCKER_GROUP=$(getent group "$DOCKER_GID" | cut -d: -f1)
 
+if [ -z "$DOCKER_GROUP" ]; then
+  echo "[Terabits VPS] ERRO: Não foi possível identificar o grupo Docker."
+  exit 1
+fi
+
 usermod -aG "$DOCKER_GROUP" deploy-terabits
+
+# Confirma a associação do usuário ao grupo
+if ! id -nG deploy-terabits | tr ' ' '\n' | grep -Fxq "$DOCKER_GROUP"; then
+  echo "[Terabits VPS] ERRO: Usuário deploy-terabits não pertence ao grupo Docker."
+  exit 1
+fi
+
+echo "[Terabits VPS] Usuário deploy-terabits associado ao grupo ${DOCKER_GROUP}."
+
 
 # Configura chave pública SSH
 if [ ! -f /tmp/id_ed25519.pub ]; then
