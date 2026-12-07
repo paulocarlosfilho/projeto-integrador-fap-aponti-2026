@@ -37,18 +37,35 @@ fi
 
 echo "[Terabits VPS] Usuário deploy-terabits associado ao grupo ${DOCKER_GROUP}."
 
-
 # Configura chave pública SSH
-if [ ! -f /tmp/id_ed25519.pub ]; then
+SSH_PUBLIC_KEY="/tmp/id_ed25519.pub"
+SSH_AUTHORIZED_KEYS="/home/deploy-terabits/.ssh/authorized_keys"
+
+if [ ! -f "$SSH_PUBLIC_KEY" ]; then
   echo "[Terabits VPS] ERRO: Chave pública SSH não encontrada."
   exit 1
 fi
 
+if [ ! -s "$SSH_PUBLIC_KEY" ]; then
+  echo "[Terabits VPS] ERRO: Arquivo da chave pública está vazio."
+  exit 1
+fi
+
+# Instala a chave pública para autenticação SSH
 install -o deploy-terabits \
   -g deploy-terabits \
   -m 600 \
-  /tmp/id_ed25519.pub \
-  /home/deploy-terabits/.ssh/authorized_keys
+  "$SSH_PUBLIC_KEY" \
+  "$SSH_AUTHORIZED_KEYS"
+
+# Confirma a instalação da chave
+if [ ! -s "$SSH_AUTHORIZED_KEYS" ]; then
+  echo "[Terabits VPS] ERRO: Não foi possível configurar a chave SSH."
+  exit 1
+fi
+
+echo "[Terabits VPS] Chave pública SSH configurada com sucesso."
+
 
 # Configura diretórios das aplicações
 mkdir -p /opt/terabits/apps
