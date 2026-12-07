@@ -3,14 +3,17 @@ set -euo pipefail
 
 echo "[Terabits VPS] Inicializando ambiente..."
 
-# Verifica o Docker Socket
+# Verifica a disponibilidade do Docker Socket
 if [ ! -S /var/run/docker.sock ]; then
   echo "[Terabits VPS] ERRO: Docker Socket não encontrado."
+  echo "[Terabits VPS] Verifique o compartilhamento do socket no docker-compose.yml."
   exit 1
 fi
 
-# Configura o grupo de acesso ao Docker Socket
 DOCKER_GID=$(stat -c '%g' /var/run/docker.sock)
+
+echo "[Terabits VPS] Docker Socket encontrado. GID: ${DOCKER_GID}"
+
 
 if ! getent group "$DOCKER_GID" >/dev/null 2>&1; then
   groupadd -g "$DOCKER_GID" docker-host
