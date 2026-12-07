@@ -37,9 +37,68 @@ A solução elimina intervenções manuais e o acesso SSH direto de desenvolvedo
 - **Alocação Dinâmica de Portas:** Mapeamento automático e isolado de portas externas por aplicação hospedada.
 
 
-## Configuração da chave SSH
+## 🧪 Ambiente de Desenvolvimento — VPS Simulada
 
-A VPS simulada utiliza autenticação SSH por chave pública, sem necessidade de senha.
+O projeto disponibiliza uma VPS simulada em Docker, baseada no Ubuntu 22.04, para permitir testes de infraestrutura e deploy sem a necessidade de contratar uma máquina virtual externa.
+
+A VPS possui:
+
+OpenSSH Server para acesso remoto.
+Docker CLI para gerenciamento de contêineres.
+Docker Socket compartilhado com o computador hospedeiro.
+Usuário dedicado deploy-terabits.
+Autenticação SSH por chave pública.
+Volume persistente para armazenar arquivos das aplicações.
+Healthcheck para verificar a disponibilidade do serviço SSH.
+
+### 1. Pré-requisitos
+Antes de iniciar, instale:
+
+Docker Desktop.
+Git.
+OpenSSH Client.
+O Docker Desktop deve estar em execução e configurado para utilizar contêineres Linux.
+
+Verifique as instalações:
+```bash
+docker --version
+docker compose version
+ssh -V
+git --version
+```
+
+### 2. Configuração da chave SSH
+A VPS utiliza autenticação SSH por chave pública, sem necessidade de senha.
+
+Na raiz do projeto, execute o comando abaixo caso as chaves ainda não existam:
+
+```bash
+if (!(Test-Path infra/keys/id_ed25519)) {
+    ssh-keygen -t ed25519 -f infra/keys/id_ed25519 -N "" -C "terabits-platform-api"
+}
+```
+O comando gera dois arquivos:
+
+- infra/keys/id_ed25519: chave privada utilizada para acessar a VPS.
+- infra/keys/id_ed25519.pub: chave pública disponibilizada à VPS.
+
+Verifique se os arquivos existem:
+
+```bash
+Test-Path infra/keys/id_ed25519
+Test-Path infra/keys/id_ed25519.pub
+```
+
+Os dois comandos devem retornar True.
+
+Importante: nunca compartilhe ou versione a chave privada. Os arquivos de chave devem permanecer ignorados pelo Git.
+
+### 3. Inicialização da VPS
+Na raiz do projeto, execute:
+
+```bash
+docker compose up -d --build
+```
 
 ### 1. Gerar o par de chaves
 
