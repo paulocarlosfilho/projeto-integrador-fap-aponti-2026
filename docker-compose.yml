@@ -1,3 +1,4 @@
+
 services:
   vps-simulada:
     build:
@@ -11,15 +12,23 @@ services:
     ports:
       - "2222:22"
 
+    networks:
+      - terabits-deploy-net
+
     volumes:
-      # Permite utilizar o Docker Engine do computador
+      # Compartilha o Docker Engine do computador hospedeiro
       - /var/run/docker.sock:/var/run/docker.sock
 
-      # Disponibiliza a chave pública para autenticação SSH
+      # Chave pública para autenticação SSH
       - ./infra/keys/id_ed25519.pub:/tmp/id_ed25519.pub:ro
 
-      # Mantém os arquivos das aplicações
+      # Persistência dos arquivos das aplicações
       - vps-apps:/opt/terabits/apps
 
 volumes:
   vps-apps:
+
+networks:
+  terabits-deploy-net:
+    name: terabits-deploy-net
+    driver: bridge
