@@ -6,9 +6,9 @@ spring:
     name: backend-terabits
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:terabits_platform}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:terabits_platform}
     username: ${DB_USER:terabits}
-    password: ${DB_PASSWORD:terabits_secret}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
