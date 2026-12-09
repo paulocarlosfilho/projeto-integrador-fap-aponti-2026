@@ -25,15 +25,18 @@ spring:
 
 terabits:
   security:
-    jwt-secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    jwt-secret: ${JWT_SECRET}
     jwt-expiration-ms: 86400000
-    aes-master-key: ${AES_MASTER_KEY:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    aes-master-key: ${AES_MASTER_KEY}
+
   github:
     token: ${GITHUB_TOKEN:}
-    webhook-secret: ${GITHUB_WEBHOOK_SECRET:terabits-webhook-secret}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+
   vps:
     host: ${VPS_HOST:localhost}
     port: ${VPS_SSH_PORT:2222}
     username: ${VPS_USER:deploy-terabits}
-    private-key-path: ${VPS_KEY_PATH:./infra/keys/id_ed25519}
+    private-key-path: ${VPS_KEY_PATH:./infra/keys/id_ed25519_nova}
+    private-key-passphrase: ${VPS_KEY_PASSPHRASE}
     apps-base-dir: /opt/terabits/apps
