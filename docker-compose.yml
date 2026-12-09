@@ -4,11 +4,11 @@ services:
     container_name: terabits-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: terabits_platform
-      POSTGRES_USER: terabits
-      POSTGRES_PASSWORD: terabits_secret
+      POSTGRES_DB: ${DB_NAME:?DB_NAME não definida}
+      POSTGRES_USER: ${DB_USER:?DB_USER não definida}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD não definida}
     ports:
-      - "5434:5432"
+      - "${DB_PORT:-5434}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
@@ -23,7 +23,7 @@ services:
       - "4000-4020:4000-4020"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./infra/keys/id_ed25519.pub:/tmp/id_ed25519.pub:ro
+      - ./infra/keys/id_ed25519_nova.pub:/tmp/id_ed25519.pub:ro
       - vps-apps:/opt/terabits/apps
 
 volumes:
