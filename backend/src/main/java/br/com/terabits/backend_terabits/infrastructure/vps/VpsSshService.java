@@ -25,6 +25,7 @@ public class VpsSshService {
     private final int port;
     private final String username;
     private final String privateKeyPath;
+    private final String privateKeyPassphrase;
     private final String appsBaseDir;
     private final InputSanitizer sanitizer;
 
@@ -33,6 +34,7 @@ public class VpsSshService {
         @Value("${terabits.vps.port}") int port,
         @Value("${terabits.vps.username}") String username,
         @Value("${terabits.vps.private-key-path}") String privateKeyPath,
+        @Value("${terabits.vps.private-key-passphrase}") String privateKeyPassphrase,
         @Value("${terabits.vps.apps-base-dir}") String appsBaseDir,
         InputSanitizer sanitizer
     ) {
@@ -40,6 +42,7 @@ public class VpsSshService {
         this.port = port;
         this.username = username;
         this.privateKeyPath = privateKeyPath;
+        this.privateKeyPassphrase = privateKeyPassphrase;
         this.appsBaseDir = appsBaseDir;
         this.sanitizer = sanitizer;
     }
@@ -103,7 +106,10 @@ public class VpsSshService {
     private Session openSession() throws JSchException {
         Path keyPath = resolvePrivateKeyPath();
         JSch jsch = new JSch();
-        jsch.addIdentity(keyPath.toAbsolutePath().toString());
+        jsch.addIdentity(
+            keyPath.toAbsolutePath().toString(),
+            privateKeyPassphrase
+        );
 
         Session session = jsch.getSession(username, host, port);
         Properties config = new Properties();
